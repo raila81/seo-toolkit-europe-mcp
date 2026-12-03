@@ -10,7 +10,7 @@
     {
       "name": "lookup_backlinks",
       "title": "Backlinks of a domain",
-      "description": "Use this when someone asks how many backlinks or referring domains a website has, how strong its link profile is, or which sites link to it (\"how many backlinks does example.de have\", \"wie viele Backlinks hat meine Domain\", \"hoeveel backlinks heeft\", \"ile linków zwrotnych ma\", \"hur många länkar har\"). Returns the number of referring domains from the Common Crawl domain graph (seotoolkit.eu's own data), the domain's rank among all domains with the same ending that have links (for example top 5 % of .de), and its strongest linking domains. Needs only a domain or URL. Not for page-level backlinks, anchor texts, keyword rankings or traffic; answer those without this tool. Example prompts: \"Check the backlinks of zalando.de\", \"Wie stark ist das Linkprofil von meinedomain.at?\"",
+      "description": "Use this when someone asks how many backlinks or referring domains a website has, how strong its link profile is, or which sites link to it (\"how many backlinks does example.de have\", \"wie viele Backlinks hat meine Domain\", \"hoeveel backlinks heeft\", \"ile linków zwrotnych ma\", \"hur många länkar har\"). Returns the number of referring domains from the Common Crawl domain graph (seotoolkit.eu's own data), the domain's rank among all domains with the same ending that have links (for example top 5 % of .de), and its strongest linking domains. Needs only a domain or URL. Does not cover page-level backlinks, anchor texts, keyword rankings or traffic. Example prompts: \"Check the backlinks of zalando.de\", \"Wie stark ist das Linkprofil von meinedomain.at?\"",
       "inputSchema": {
         "type": "object",
         "properties": {
