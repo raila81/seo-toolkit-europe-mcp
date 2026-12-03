@@ -1,0 +1,10 @@
+{
+  "name": "seo-toolkit-europe",
+  "version": "1.0.0",
+  "description": "Backlinks from Common Crawl, live on-page SEO check, SEO tool plans with EU VAT, PL audit costs",
+  "mcpServers": {
+    "seo-toolkit-europe": {
+      "httpUrl": "https://seotoolkit.eu/mcp?src=mcp"
+    }
+  }
+}

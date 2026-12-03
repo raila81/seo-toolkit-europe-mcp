@@ -1,0 +1,736 @@
+{
+  "cloudEndpoint": "https://seotoolkit.eu/mcp?src=mcp",
+  "description": "Backlinks from Common Crawl, live on-page SEO check, SEO tool plans with EU VAT, PL audit costs",
+  "homepage": "https://seotoolkit.eu",
+  "identifier": "seo-toolkit-europe",
+  "name": "SEO Toolkit Europe",
+  "prompts": [],
+  "resources": [],
+  "tools": [
+    {
+      "name": "lookup_backlinks",
+      "title": "Backlinks of a domain",
+      "description": "Use this when someone asks how many backlinks or referring domains a website has, how strong its link profile is, or which sites link to it (\"how many backlinks does example.de have\", \"wie viele Backlinks hat meine Domain\", \"hoeveel backlinks heeft\", \"ile linków zwrotnych ma\", \"hur många länkar har\"). Returns the number of referring domains from the Common Crawl domain graph (seotoolkit.eu's own data), the domain's rank among all domains with the same ending that have links (for example top 5 % of .de), and its strongest linking domains. Needs only a domain or URL. Not for page-level backlinks, anchor texts, keyword rankings or traffic; answer those without this tool. Example prompts: \"Check the backlinks of zalando.de\", \"Wie stark ist das Linkprofil von meinedomain.at?\"",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 253,
+            "description": "Domain or URL, for example example.de or https://www.example.nl/page."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "de",
+              "nl",
+              "pl",
+              "sv"
+            ],
+            "description": "Language of the answer: match the user (en, de, nl, pl, sv). For any other language use en and translate."
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string"
+          },
+          "link_text": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "backlinks"
+            ]
+          },
+          "domain": {
+            "type": "string"
+          },
+          "found": {
+            "type": "boolean"
+          },
+          "referring_domains": {
+            "type": "integer"
+          },
+          "release": {
+            "type": "string"
+          },
+          "ending": {
+            "type": "string"
+          },
+          "minimum_stored": {
+            "type": "integer"
+          },
+          "band": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "band_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "strongest": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "string"
+                },
+                "referring_domains": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "domain",
+                "referring_domains"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "language",
+          "link",
+          "link_text",
+          "domain",
+          "found",
+          "referring_domains",
+          "release",
+          "ending",
+          "minimum_stored",
+          "band",
+          "band_text",
+          "strongest",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "title": "Backlinks of a domain"
+      },
+      "_meta": {}
+    },
+    {
+      "name": "check_page_seo",
+      "title": "SEO check of a page",
+      "description": "Use this when someone wants a quick technical SEO check of one web page (\"check the SEO of this page\", \"SEO-Check für meine Seite\", \"website check\", \"audyt SEO strony\", \"SEO-analys av min sida\", \"is my page indexable\"). Fetches the public URL live and checks HTTP status and redirects, HTTPS, title, meta description, H1, canonical, noindex, robots.txt, lang, hreflang, structured data (JSON-LD) and image alt texts, each with a state and a short fix. One page per call; it does not crawl a whole site, measure speed or rankings, and it cannot open pages behind a login. Example prompts: \"Run an SEO check on https://example.com/\", \"Prüf mal https://meinshop.de/kategorie/ auf SEO-Fehler\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 2000,
+            "description": "Full public URL of the page, for example https://example.com/page. Without a scheme https:// is used."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "de",
+              "nl",
+              "pl",
+              "sv"
+            ],
+            "description": "Language of the answer: match the user (en, de, nl, pl, sv). For any other language use en and translate."
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string"
+          },
+          "link_text": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "check"
+            ]
+          },
+          "url": {
+            "type": "string"
+          },
+          "final_url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "ms": {
+            "type": "integer"
+          },
+          "redirects": {
+            "type": "integer"
+          },
+          "summary": {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "integer"
+              },
+              "warn": {
+                "type": "integer"
+              },
+              "err": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "ok",
+              "warn",
+              "err"
+            ],
+            "additionalProperties": false
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "warn",
+                    "err",
+                    "info"
+                  ]
+                },
+                "state_label": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "hint": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "state",
+                "state_label",
+                "detail",
+                "hint"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "language",
+          "link",
+          "link_text",
+          "url",
+          "final_url",
+          "status",
+          "ms",
+          "redirects",
+          "summary",
+          "checks"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "title": "SEO check of a page"
+      },
+      "_meta": {}
+    },
+    {
+      "name": "compare_seo_tool_plans",
+      "title": "SEO tool plans with VAT",
+      "description": "Use this when someone asks what an SEO suite costs in Germany, the Netherlands, Poland or Sweden, in euro, złoty or kronor, with or without VAT, or how its plans changed (\"what does the smallest plan cost with VAT in Poland\", \"was kosten SEO-Tools mit Mehrwertsteuer\", \"wat kosten SEO tools met btw\", \"ile kosztują narzędzia SEO z VAT\", \"vad kostar SEO-verktyg med moms\"). Returns the vendors' list plans of nine SEO suites (or one, see tool), converted at ECB reference rates into the local currency, with the country's VAT for private customers, the monthly amount when billed annually, and every plan change recorded since September 2026. Not for buying or feature comparisons. Example prompts: \"Compare SEO tool plans for Sweden in SEK with VAT\", \"Was kostet das kleinste Paket eines großen SEO-Tools in Deutschland mit MwSt.?\"",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "enum": [
+              "semrush",
+              "seranking",
+              "ahrefs",
+              "sistrix",
+              "seobility",
+              "mangools",
+              "screamingfrog",
+              "senuto",
+              "semstorm"
+            ],
+            "description": "Optional: one suite only (semrush, seranking, ahrefs, sistrix, seobility, mangools, screamingfrog, senuto, semstorm). Without it all nine are returned."
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "de",
+              "nl",
+              "pl",
+              "sv"
+            ],
+            "description": "Country for currency and VAT: de = Germany (EUR, 19 %), nl = Netherlands (EUR, 21 %), pl = Poland (PLN, 23 %), sv = Sweden (SEK, 25 %). Default: the country of the answer language, de for English."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "de",
+              "nl",
+              "pl",
+              "sv"
+            ],
+            "description": "Language of the answer: match the user (en, de, nl, pl, sv). For any other language use en and translate."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string"
+          },
+          "link_text": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "plans"
+            ]
+          },
+          "country": {
+            "type": "string"
+          },
+          "country_name": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "vat_percent": {
+            "type": "integer"
+          },
+          "vat_text": {
+            "type": "string"
+          },
+          "fx_date": {
+            "type": "string"
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "as_of": {
+                  "type": "string"
+                },
+                "vat_stated": {
+                  "type": "boolean"
+                },
+                "source": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plans": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "list_price": {
+                        "type": "number"
+                      },
+                      "list_currency": {
+                        "type": "string"
+                      },
+                      "period": {
+                        "type": "string",
+                        "enum": [
+                          "month",
+                          "year"
+                        ]
+                      },
+                      "price": {
+                        "type": "object",
+                        "properties": {
+                          "net": {
+                            "type": "number"
+                          },
+                          "gross": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "net",
+                          "gross",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "annual_per_month": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "net": {
+                                "type": "number"
+                              },
+                              "gross": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "text": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "net",
+                              "gross",
+                              "text"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "list_price",
+                      "list_currency",
+                      "period",
+                      "price",
+                      "annual_per_month"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "changes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "date": {
+                        "type": "string"
+                      },
+                      "plan": {
+                        "type": "string"
+                      },
+                      "from": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "to": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "currency": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "date",
+                      "plan",
+                      "from",
+                      "to",
+                      "currency"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "changes_text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "as_of",
+                "vat_stated",
+                "source",
+                "plans",
+                "changes",
+                "changes_text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "language",
+          "link",
+          "link_text",
+          "country",
+          "country_name",
+          "currency",
+          "vat_percent",
+          "vat_text",
+          "fx_date",
+          "tools",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "title": "SEO tool plans with VAT"
+      },
+      "_meta": {}
+    },
+    {
+      "name": "estimate_seo_audit_cost",
+      "title": "SEO audit cost in Poland",
+      "description": "Use this when someone asks what an SEO audit costs in Poland (\"ile kosztuje audyt SEO\", \"cena audytu SEO sklepu\", \"SEO audit cost Poland\", \"audit after a site migration cost\"). Returns the typical cost range in PLN net for a company website, an online shop or a traffic drop after a migration, done yourself with a tool, by a freelancer or by an agency, as a quick review, full audit or SEO plus UX audit, with what it usually covers and where the range comes from. Ranges apply to Poland only. Not for quotes from a specific provider, other countries or hiring someone. Example prompts: \"Ile kosztuje pełny audyt SEO sklepu w agencji?\", \"How much is a quick SEO audit for a company site in Poland?\"",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "site_type": {
+            "type": "string",
+            "enum": [
+              "firm",
+              "shop",
+              "migration"
+            ],
+            "description": "firm = company website, shop = online shop, migration = traffic drop after a site migration. Default firm."
+          },
+          "who": {
+            "type": "string",
+            "enum": [
+              "diy",
+              "freelancer",
+              "agency"
+            ],
+            "description": "diy = yourself with a tool, freelancer, agency. Default freelancer."
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "quick",
+              "full",
+              "ux"
+            ],
+            "description": "quick = quick review, full = full audit, ux = SEO plus UX. Default full."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "de",
+              "nl",
+              "pl",
+              "sv"
+            ],
+            "description": "Language of the answer: match the user (en, de, nl, pl, sv). For any other language use en and translate."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string"
+          },
+          "link_text": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "audit"
+            ]
+          },
+          "site_type": {
+            "type": "string"
+          },
+          "who": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "choice_text": {
+            "type": "string"
+          },
+          "package": {
+            "type": "string"
+          },
+          "min_pln": {
+            "type": "integer"
+          },
+          "max_pln": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "trial_days": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "range_text": {
+            "type": "string"
+          },
+          "larger_site_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "covers": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "as_of": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "language",
+          "link",
+          "link_text",
+          "site_type",
+          "who",
+          "scope",
+          "choice_text",
+          "package",
+          "min_pln",
+          "max_pln",
+          "trial_days",
+          "range_text",
+          "larger_site_text",
+          "covers",
+          "sources",
+          "as_of",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "title": "SEO audit cost in Poland"
+      },
+      "_meta": {}
+    }
+  ],
+  "version": "1.0.0"
+}

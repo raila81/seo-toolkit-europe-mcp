@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "seo-toolkit-europe": {
+      "type": "http",
+      "url": "https://seotoolkit.eu/mcp?src=mcp"
+    }
+  }
+}
